@@ -21,6 +21,8 @@ build/
 mlruns/
 mlruns.db
 mlartifacts/
+*.pkl
+*.pt
 *.ckpt
 train.log
 
@@ -67,3 +69,4 @@ htmlcov/
 .ruff_cache/
 
 data/downloaded/
+
