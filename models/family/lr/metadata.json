@@ -1,0 +1,28 @@
+{
+  "model_version": "lr-20260420150050",
+  "trained_at": "2026-04-20T15:00:50.854131+00:00",
+  "model_type": "LogisticRegressionModel",
+  "val_macro_f1": 0.515098,
+  "val_fpr_benign": 0.0844,
+  "classes": [
+    "BENIGN",
+    "CREDENTIAL_ATTACK",
+    "DDOS",
+    "DOS",
+    "MALWARE",
+    "MIRAI",
+    "NETWORK_INTRUSION",
+    "RECON",
+    "WEB_ATTACK"
+  ],
+  "class_count": 9,
+  "feature_count": 64,
+  "config": {
+    "name": "lr",
+    "C": 1.0,
+    "max_iter": 3000,
+    "solver": "saga",
+    "l1_ratio": 1.0,
+    "tol": 0.001
+  }
+}

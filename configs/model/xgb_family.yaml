@@ -1,0 +1,17 @@
+# @package _global_
+model:
+  name: xgb
+  max_rows_per_class: 50000
+  n_estimators: 500
+  max_depth: 7
+  learning_rate: 0.03
+  subsample: 0.8
+  colsample_bytree: 0.6
+  colsample_bylevel: 0.8
+  min_child_weight: 5
+  reg_alpha: 0.05
+  reg_lambda: 1.0
+  eval_metric: mlogloss
+  tree_method: hist
+  early_stopping_rounds: 50
+  n_jobs: 4

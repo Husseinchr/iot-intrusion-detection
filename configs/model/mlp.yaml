@@ -1,0 +1,16 @@
+# @package _global_
+model:
+  name: mlp
+  max_rows_per_class: 80000
+  max_rows_per_class_val: 20000
+  min_smote_samples: 5000
+  hidden_layers: [512, 256, 128, 64]
+  dropout: 0.15
+  benign_weight_boost: 3.0
+  batch_size: 1024
+  epochs: 200
+  patience: 35
+  lr: 0.001
+  lr_scheduler_patience: 10
+  lr_scheduler_factor: 0.5
+  grad_clip: 1.0

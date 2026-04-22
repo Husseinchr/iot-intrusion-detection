@@ -1,0 +1,10 @@
+seed: 42
+n_cv_folds: 5
+mlflow_tracking_uri: sqlite:///mlruns.db
+experiment_name: iot-ids
+artifact_dir: models
+min_acceptable_f1: 0.70
+fpr_budget: 0.10
+max_rows_per_class: 20000
+max_rows_per_class_val: 5000
+min_smote_samples: 5000
