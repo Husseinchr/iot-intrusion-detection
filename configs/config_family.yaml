@@ -1,0 +1,10 @@
+defaults:
+  - data
+  - features
+  - training
+  - model: lr_family
+  - _self_
+
+family_labels: true
+artifact_dir: models/family
+experiment_name: iot-ids-family

@@ -1,0 +1,6 @@
+defaults:
+  - data
+  - features
+  - training
+  - model: lr
+  - _self_

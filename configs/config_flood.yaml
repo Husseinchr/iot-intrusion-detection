@@ -1,0 +1,10 @@
+defaults:
+  - data
+  - features
+  - training
+  - model: lr_flood
+  - _self_
+
+label_map: flood
+artifact_dir: models/flood
+experiment_name: iot-ids-flood

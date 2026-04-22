@@ -1,50 +1,49 @@
 # Python
 __pycache__/
-*.py[cod]
+*.pyc
 *.pyo
 *.pyd
-.Python
+.venv/
+venv/
+env/
+ENV/
 *.egg-info/
 dist/
 build/
 *.egg
 .eggs/
 
-# Virtual environments
-.venv/
-venv/
-env/
-ENV/
-
 # Jupyter
 .ipynb_checkpoints/
 *.ipynb_checkpoints
 
-# Data files — tracked by DVC, not git (dirs kept via .gitkeep)
-data/raw/*
-data/processed/*
-data/splits/*
-!data/raw/.gitkeep
-!data/processed/.gitkeep
-!data/splits/.gitkeep
-*.parquet
-*.csv
+# ML artifacts
+mlruns/
+mlruns.db
+mlartifacts/
+*.ckpt
+train.log
 
-# DVC
+# Data — tracked by DVC, not git (dirs kept via .gitkeep)
+data/raw/*.csv
+data/processed/*.parquet
+data/splits/*.parquet
+
+# DVC (keep .dvc/config and *.dvc pointer files)
 .dvc/cache/
 .dvc/tmp/
 
-# MLflow
-mlruns/
-mlartifacts/
-
-# Hydra outputs
+# Hydra
 outputs/
 multirun/
+.hydra/
 
-# Environment variables
-.env
-.env.*
+# Reports
+reports/
+
+# Docker
+.docker/
+docker-compose.override.yml
 
 # IDE
 .vscode/
@@ -56,12 +55,15 @@ multirun/
 .DS_Store
 Thumbs.db
 
-# Testing
+# Environment variables
+.env
+.env.*
+
+# Testing & analysis
 .pytest_cache/
 .coverage
 htmlcov/
 .mypy_cache/
 .ruff_cache/
 
-# Docker
-docker-compose.override.yml
+data/downloaded/
