@@ -1,0 +1,90 @@
+numeric:
+  - Header_Length
+  - Protocol Type
+  - Time_To_Live
+  - Rate
+  - fin_flag_number
+  - syn_flag_number
+  - rst_flag_number
+  - psh_flag_number
+  - ack_flag_number
+  - ece_flag_number
+  - cwr_flag_number
+  - ack_count
+  - syn_count
+  - fin_count
+  - rst_count
+  - HTTP
+  - HTTPS
+  - DNS
+  - Telnet
+  - SMTP
+  - SSH
+  - IRC
+  - TCP
+  - UDP
+  - DHCP
+  - ARP
+  - ICMP
+  - IGMP
+  - IPv
+  - LLC
+  - Tot sum
+  - Min
+  - Max
+  - AVG
+  - Std
+  - Tot size
+  - IAT
+  - Number
+  - Variance
+  - syn_ratio
+  - rst_ratio
+  - psh_ratio
+  - fin_ratio
+  - ack_ratio
+  - syn_without_ack
+  - size_cv
+  - size_range_ratio
+  - header_payload_ratio
+  - iat_nonzero
+  - iat_cv
+  - rate_iat_ratio
+  - flow_density
+  - udp_dominance
+  - dns_udp
+  - http_iat_ratio
+  - arp_dominance
+  - icmp_ratio
+  - syn_ack_asymmetry
+  - teardown_ratio
+  - flag_activity_ratio
+  - rst_fin_ratio
+  - payload_per_pkt
+  - psh_ack_to_flood_ratio
+  - encrypted_ratio
+
+skewed:
+  - Rate
+  - IAT
+  - Number
+  - Tot size
+  - Tot sum
+  - ack_count
+  - syn_count
+  - fin_count
+  - rst_count
+  - Variance
+  - Header_Length
+  - syn_ack_asymmetry
+  - dns_udp
+  - iat_cv
+  - rate_iat_ratio
+  - flow_density
+  - psh_ack_to_flood_ratio
+  - encrypted_ratio
+
+pipeline_path: models/pipeline.pkl
+clip_lower_pct: 1.0
+clip_upper_pct: 99.0
+leakage_threshold: 0.95

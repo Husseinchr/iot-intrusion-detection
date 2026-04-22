@@ -1,0 +1,5 @@
+merged_csv_dir: data/downloaded/CSV/MERGED_CSV
+splits_dir: data/splits
+label_column: Label
+train_file_count: 50
+val_file_count: 7
