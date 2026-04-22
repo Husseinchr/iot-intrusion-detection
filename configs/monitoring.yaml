@@ -1,0 +1,34 @@
+buffer_size: 1000
+report_output_dir: reports/drift
+
+streaming:
+  window_size: 10000
+  ks_alpha: 0.01
+  alert_rate_threshold: 0.3
+  key_features:
+    - Rate
+    - syn_flag_number
+    - Header_Length
+    - syn_count
+    - rst_count
+    - IAT
+    - Tot size
+    - Number
+
+alert_rules:
+  - name: high_drift_share
+    metric: share_of_drifted_columns
+    threshold: 0.3
+    operator: ">"
+  - name: critical_drift_share
+    metric: share_of_drifted_columns
+    threshold: 0.5
+    operator: ">"
+  - name: streaming_drift_detected
+    metric: drift_detected
+    threshold: 0.5
+    operator: ">"
+  - name: streaming_high_drift_share
+    metric: share_of_drifted_features
+    threshold: 0.3
+    operator: ">"
