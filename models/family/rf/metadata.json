@@ -1,0 +1,29 @@
+{
+  "model_version": "rf-20260420152229",
+  "trained_at": "2026-04-20T15:22:29.977995+00:00",
+  "model_type": "RandomForestModel",
+  "val_macro_f1": 0.631932,
+  "val_fpr_benign": 0.0826,
+  "classes": [
+    "BENIGN",
+    "CREDENTIAL_ATTACK",
+    "DDOS",
+    "DOS",
+    "MALWARE",
+    "MIRAI",
+    "NETWORK_INTRUSION",
+    "RECON",
+    "WEB_ATTACK"
+  ],
+  "class_count": 9,
+  "feature_count": 64,
+  "config": {
+    "name": "rf",
+    "n_estimators": 300,
+    "max_depth": 15,
+    "min_samples_leaf": 10,
+    "max_features": "sqrt",
+    "max_samples": 0.8,
+    "n_jobs": 4
+  }
+}
