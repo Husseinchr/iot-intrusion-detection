@@ -1,0 +1,39 @@
+{
+  "model_version": "mlp-20260420223651",
+  "trained_at": "2026-04-20T22:36:51.237628+00:00",
+  "model_type": "MLPModel",
+  "val_macro_f1": 0.629401,
+  "val_fpr_benign": 0.09611,
+  "classes": [
+    "BENIGN",
+    "CREDENTIAL_ATTACK",
+    "FLOOD",
+    "MALWARE",
+    "MIRAI",
+    "NETWORK_INTRUSION",
+    "RECON",
+    "WEB_ATTACK"
+  ],
+  "class_count": 8,
+  "feature_count": 64,
+  "config": {
+    "name": "mlp",
+    "max_rows_per_class": 80000,
+    "max_rows_per_class_val": 20000,
+    "min_smote_samples": 5000,
+    "hidden_layers": [
+      256,
+      128,
+      64
+    ],
+    "dropout": 0.1,
+    "benign_weight_boost": 3.0,
+    "batch_size": 1024,
+    "epochs": 200,
+    "patience": 35,
+    "lr": 0.001,
+    "lr_scheduler_patience": 10,
+    "lr_scheduler_factor": 0.5,
+    "grad_clip": 1.0
+  }
+}

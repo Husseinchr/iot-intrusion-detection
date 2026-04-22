@@ -1,0 +1,8 @@
+# @package _global_
+model:
+  name: lr
+  C: 0.1
+  max_iter: 3000
+  solver: saga
+  l1_ratio: 1.0
+  tol: 1.0e-3
