@@ -3,3 +3,10 @@ splits_dir: data/splits
 label_column: Label
 train_file_count: 50
 val_file_count: 7
+
+# stream_simulator.py settings
+endpoint_url: http://localhost:8000
+batch_size: 64
+delay_seconds: 0.05
+max_records: 10500
+window_size: 10000

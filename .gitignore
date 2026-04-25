@@ -70,3 +70,9 @@ htmlcov/
 
 data/downloaded/
 
+# runtime logs (Fluent Bit output — keep dir, ignore files)
+logs/*.log
+logs/*.log-*
+nohup.out
+docker.log
+

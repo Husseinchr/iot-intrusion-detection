@@ -1,9 +1,11 @@
 {
-  "model_version": "rf-20260418175127",
-  "trained_at": "2026-04-18T17:51:27.910819+00:00",
+  "model_version": "rf-20260423180617",
+  "trained_at": "2026-04-23T18:06:17.402179+00:00",
   "model_type": "RandomForestModel",
-  "val_macro_f1": 0.611598,
-  "val_fpr_benign": 0.0998,
+  "val_macro_f1": 0.611098,
+  "val_macro_precision": 0.639202,
+  "val_macro_recall": 0.62788,
+  "val_fpr_benign": 0.088,
   "classes": [
     "BACKDOOR_MALWARE",
     "BENIGN",

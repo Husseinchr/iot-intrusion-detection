@@ -1,9 +1,11 @@
 {
-  "model_version": "lr-20260418172127",
-  "trained_at": "2026-04-18T17:21:27.619086+00:00",
+  "model_version": "lr-20260423173657",
+  "trained_at": "2026-04-23T17:36:57.331069+00:00",
   "model_type": "LogisticRegressionModel",
-  "val_macro_f1": 0.549797,
-  "val_fpr_benign": 0.4728,
+  "val_macro_f1": 0.551405,
+  "val_macro_precision": 0.570011,
+  "val_macro_recall": 0.589561,
+  "val_fpr_benign": 0.4736,
   "classes": [
     "BACKDOOR_MALWARE",
     "BENIGN",

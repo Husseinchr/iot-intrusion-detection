@@ -7,3 +7,8 @@ scrape_configs:
     static_configs:
       - targets: ['serve:8000']
     metrics_path: /metrics
+
+  - job_name: iot-ids-ui
+    static_configs:
+      - targets: ['ui:8502']
+    metrics_path: /metrics

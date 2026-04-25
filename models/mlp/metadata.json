@@ -1,9 +1,11 @@
 {
-  "model_version": "mlp-20260420083145",
-  "trained_at": "2026-04-20T08:31:45.114404+00:00",
+  "model_version": "mlp-20260423192409",
+  "trained_at": "2026-04-23T19:24:09.082121+00:00",
   "model_type": "MLPModel",
-  "val_macro_f1": 0.57925,
-  "val_fpr_benign": 0.092909,
+  "val_macro_f1": 0.585082,
+  "val_macro_precision": 0.610873,
+  "val_macro_recall": 0.626035,
+  "val_fpr_benign": 0.097305,
   "classes": [
     "BACKDOOR_MALWARE",
     "BENIGN",

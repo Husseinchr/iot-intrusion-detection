@@ -129,6 +129,8 @@ def _save_metadata(
         "trained_at": datetime.now(timezone.utc).isoformat(),
         "model_type": type(model).__name__,
         "val_macro_f1": round(float(val_metrics.get("macro_f1", 0.0)), 6),
+        "val_macro_precision": round(float(val_metrics.get("macro_precision", 0.0)), 6),
+        "val_macro_recall": round(float(val_metrics.get("macro_recall", 0.0)), 6),
         "val_fpr_benign": round(float(val_metrics.get("fpr_benign", 0.0)), 6),
         "classes": classes,
         "class_count": len(classes),

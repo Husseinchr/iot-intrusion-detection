@@ -10,6 +10,7 @@ from omegaconf import DictConfig
 from sklearn.metrics import (
     confusion_matrix,
     f1_score,
+    precision_score,
     recall_score,
 )
 
@@ -192,6 +193,8 @@ def evaluate(
     y_pred_tuned = _apply_thresholds(proba, classes, tuned_thresholds)
 
     tuned_macro_f1 = f1_score(y, y_pred_tuned, average="macro", zero_division=0)
+    tuned_macro_precision = precision_score(y, y_pred_tuned, average="macro", zero_division=0)
+    tuned_macro_recall = recall_score(y, y_pred_tuned, average="macro", zero_division=0)
 
     is_benign_pred_tuned = y_pred_tuned == benign_label
     fp_benign_tuned = int(((is_benign_true) & (~is_benign_pred_tuned)).sum())
@@ -202,12 +205,16 @@ def evaluate(
     mlflow.log_metric("macro_f1", macro_f1)
     mlflow.log_metric("fpr_benign", fpr_benign)
     mlflow.log_metric("tuned_macro_f1", tuned_macro_f1)
+    mlflow.log_metric("tuned_macro_precision", tuned_macro_precision)
+    mlflow.log_metric("tuned_macro_recall", tuned_macro_recall)
     mlflow.log_metric("tuned_fpr_benign", tuned_fpr_benign)
     for cls, r in per_class_recall.items():
         mlflow.log_metric(f"recall_{cls}", r)
 
     metrics = {
         "macro_f1": tuned_macro_f1,
+        "macro_precision": tuned_macro_precision,
+        "macro_recall": tuned_macro_recall,
         "per_class_recall": per_class_recall,
         "fpr_benign": tuned_fpr_benign,
         "confusion_matrix": cm.tolist(),

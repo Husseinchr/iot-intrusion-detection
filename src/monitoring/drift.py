@@ -5,8 +5,6 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from evidently.legacy.metric_preset import DataDriftPreset
-from evidently.legacy.report import Report
 from omegaconf import DictConfig
 from scipy import stats
 
@@ -20,6 +18,8 @@ class DriftDetector:
         self._cfg = cfg
 
     def detect(self, current_df: pd.DataFrame) -> dict:
+        from evidently.legacy.metric_preset import DataDriftPreset
+        from evidently.legacy.report import Report
         report = Report(metrics=[DataDriftPreset()])
         report.run(reference_data=self._reference_df, current_data=current_df)
         result = report.as_dict()
@@ -40,6 +40,8 @@ class DriftDetector:
         }
 
     def generate_report(self, current_df: pd.DataFrame, output_path: Path) -> None:
+        from evidently.legacy.metric_preset import DataDriftPreset
+        from evidently.legacy.report import Report
         output_path = Path(output_path)
         output_path.parent.mkdir(parents=True, exist_ok=True)
         report = Report(metrics=[DataDriftPreset()])

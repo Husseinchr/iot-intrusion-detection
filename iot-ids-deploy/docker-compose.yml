@@ -1,0 +1,95 @@
+name: iot-ids
+
+services:
+  serve:
+    image: maxplushchreif/iot-ids-serve:latest
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./models:/app/models
+      - ./data:/app/data:ro
+      - ./configs:/app/configs:ro
+    environment:
+      - MODEL_PATH=/app/models/xgb/model.pkl
+      - PIPELINE_PATH=/app/models/pipeline.pkl
+      - CORS_ORIGINS=*
+      - PROMETHEUS_MULTIPROC_DIR=/tmp/prom_multiproc
+      - DRIFT_REFERENCE_PATH=/app/data/splits/val.parquet
+      - DRIFT_CONFIG_PATH=/app/configs/monitoring.yaml
+      - WEB_CONCURRENCY=1
+    deploy:
+      resources:
+        limits:
+          memory: 2g
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:8000/v1/health/ready"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--storage.tsdb.retention.time=7d"
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+    restart: unless-stopped
+    depends_on:
+      - serve
+
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_USERS_ALLOW_SIGN_UP=false
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+    restart: unless-stopped
+    depends_on:
+      - prometheus
+
+  ui:
+    image: maxplushchreif/iot-ids-ui:latest
+    ports:
+      - "8501:8501"
+      - "8502:8502"
+    volumes:
+      - ./models:/app/models:ro
+    environment:
+      - METRICS_PORT=8502
+    deploy:
+      resources:
+        limits:
+          memory: 3g
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    restart: unless-stopped
+    depends_on:
+      - prometheus
+
+volumes:
+  prometheus_data: {}
+  grafana_data: {}

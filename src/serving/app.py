@@ -51,11 +51,16 @@ async def lifespan(app: FastAPI):
             import pandas as pd
             from omegaconf import OmegaConf
             ref_df = pd.read_parquet(drift_ref_path)
+            sample_size = int(os.environ.get("DRIFT_REF_SAMPLE", "50000"))
+            if len(ref_df) > sample_size:
+                ref_df = ref_df.sample(n=sample_size, random_state=42)
+                logger.info("Drift reference sampled to %d rows.", sample_size)
             drift_cfg = OmegaConf.load(drift_cfg_path)
             streaming_cfg = drift_cfg.get("streaming", {})
-            feature_names = list(ref_df.columns.drop("label", errors="ignore"))
+            label_col = next((c for c in ref_df.columns if c.lower() == "label"), None)
+            feature_names = [c for c in ref_df.columns if c.lower() != "label"]
             ref_features = ref_df[feature_names].values
-            ref_preds = ref_df["label"].values if "label" in ref_df.columns else np.zeros(len(ref_df), dtype=str)
+            ref_preds = ref_df[label_col].values if label_col else np.zeros(len(ref_df), dtype=str)
             monitor = StreamingDriftMonitor(
                 reference_features=ref_features,
                 reference_predictions=ref_preds,

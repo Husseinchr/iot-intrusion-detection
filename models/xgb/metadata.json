@@ -1,9 +1,11 @@
 {
-  "model_version": "xgb-20260418173958",
-  "trained_at": "2026-04-18T17:39:58.160374+00:00",
+  "model_version": "xgb-20260423175449",
+  "trained_at": "2026-04-23T17:54:49.365243+00:00",
   "model_type": "XGBoostModel",
-  "val_macro_f1": 0.628854,
-  "val_fpr_benign": 0.0922,
+  "val_macro_f1": 0.629018,
+  "val_macro_precision": 0.639407,
+  "val_macro_recall": 0.646439,
+  "val_fpr_benign": 0.0954,
   "classes": [
     "BACKDOOR_MALWARE",
     "BENIGN",

@@ -3,8 +3,8 @@ import time
 from collections import Counter
 from pathlib import Path
 
-import duckdb
 import hydra
+import pandas as pd
 import requests
 from omegaconf import DictConfig
 
@@ -13,18 +13,15 @@ logger = logging.getLogger(__name__)
 LABEL_COLUMN = "Label"
 
 
-def _load_test_records(splits_dir: str) -> list[dict[str, float]]:
+def _load_records(splits_dir: str, max_records: int) -> list[dict]:
     test_path = Path(splits_dir) / "test.parquet"
-    con = duckdb.connect()
-    try:
-        df = duckdb.read_parquet(str(test_path)).df()
-    finally:
-        con.close()
+    df = pd.read_parquet(test_path)
     feature_cols = [c for c in df.columns if c != LABEL_COLUMN]
-    return df[feature_cols].to_dict(orient="records")
+    df = df[feature_cols].head(max_records)
+    return df.to_dict(orient="records")
 
 
-def _chunk(records: list[dict[str, float]], size: int) -> list[list[dict[str, float]]]:
+def _chunk(records: list[dict], size: int) -> list[list[dict]]:
     return [records[i : i + size] for i in range(0, len(records), size)]
 
 
@@ -33,12 +30,18 @@ def main(cfg: DictConfig) -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 
     endpoint_url: str = cfg.get("endpoint_url", "http://localhost:8000")
-    batch_size: int = int(cfg.get("batch_size", 32))
+    batch_size: int = int(cfg.get("batch_size", 64))
     delay_seconds: float = float(cfg.get("delay_seconds", 0.1))
-    predict_url = f"{endpoint_url.rstrip('/')}/v1/predict"
+    max_records: int = int(cfg.get("max_records", 10500))
+    window_size: int = int(cfg.get("window_size", 10000))
+    predict_url = f"{endpoint_url.rstrip('/')}/v1/batch-predict"
 
-    records = _load_test_records(cfg.splits_dir)
-    logger.info("Loaded %d test records. Streaming to %s", len(records), predict_url)
+    records = _load_records(cfg.splits_dir, max_records)
+    batches = _chunk(records, batch_size)
+    logger.info(
+        "Loaded %d records → %d batches of %d. Window fills at %d. Streaming to %s",
+        len(records), len(batches), batch_size, window_size, predict_url,
+    )
 
     session = requests.Session()
     total_sent = 0
@@ -46,23 +49,28 @@ def main(cfg: DictConfig) -> None:
     error_count = 0
     label_counter: Counter = Counter()
 
-    for batch in _chunk(records, batch_size):
-        for record in batch:
-            total_sent += 1
-            try:
-                response = session.post(predict_url, json={"features": record}, timeout=10)
-                response.raise_for_status()
-                label = response.json().get("label", "unknown")
+    for batch in batches:
+        try:
+            payload = {"records": [{"features": r} for r in batch]}
+            response = session.post(predict_url, json=payload, timeout=30)
+            response.raise_for_status()
+            for pred in response.json().get("predictions", []):
+                label = pred.get("label", "unknown")
                 label_counter[label] += 1
                 success_count += 1
-            except requests.RequestException as exc:
-                logger.error("POST failed: %s", exc)
-                error_count += 1
+        except requests.RequestException as exc:
+            logger.error("POST failed: %s", exc)
+            error_count += len(batch)
+
+        total_sent += len(batch)
+        if total_sent % 1000 < batch_size:
+            pct = min(100, round(total_sent / window_size * 100))
+            logger.info("Buffer fill: %d%% (%d / %d predictions sent)", pct, total_sent, window_size)
 
         time.sleep(delay_seconds)
 
-    logger.info("Simulation complete — sent=%d success=%d errors=%d", total_sent, success_count, error_count)
-    logger.info("Response class distribution: %s", dict(label_counter.most_common()))
+    logger.info("Done — sent=%d success=%d errors=%d", total_sent, success_count, error_count)
+    logger.info("Predicted class distribution: %s", dict(label_counter.most_common()))
 
 
 if __name__ == "__main__":
